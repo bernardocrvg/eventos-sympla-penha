@@ -86,41 +86,6 @@ body {
     </style>
 </head>
 
-<script>
-  function enviarAlturaDoEmbed() {
-    const altura = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight
-    );
-
-    window.parent.postMessage(
-      {
-        type: "sympla-embed-height",
-        height: altura
-      },
-      "*"
-    );
-  }
-
-  window.addEventListener(
-    "load",
-    enviarAlturaDoEmbed
-  );
-
-  window.addEventListener(
-    "resize",
-    enviarAlturaDoEmbed
-  );
-
-  const observadorDeTamanho = new ResizeObserver(
-    enviarAlturaDoEmbed
-  );
-
-  observadorDeTamanho.observe(
-    document.documentElement
-  );
-</script>
-    
 <body>
     <main
         id="events-root"
