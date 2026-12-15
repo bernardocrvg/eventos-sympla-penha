@@ -1,1 +1,109 @@
-<style>*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#123047;font-family:Arial,sans-serif}.shell{max-width:1180px;margin:auto;padding:24px}.panel{background:#fff;border:1px solid #e5eaf0;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0d2c4214}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:6px}.field input,.field select{padding:10px;border:1px solid #ccd6e0;border-radius:10px}.preview{padding:24px;text-align:center;background:#f8fafc;border-radius:16px}.event-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.event-button{display:inline-flex;justify-content:center;background:linear-gradient(145deg,#fff,#f8f9fa);color:#003448;font-weight:700;padding:12px 20px;text-decoration:none;border-radius:25px;box-shadow:0 4px 8px #0002}.month-section h2{text-align:center}.code{width:100%;min-height:150px;padding:12px}.action{padding:12px 18px;border:0;border-radius:10px;background:#004d67;color:#fff;font-weight:700;margin-top:10px}@media(max-width:700px){.grid{grid-template-columns:1fr}.shell{padding:12px}}</style><div class="shell"><div class="panel"><div class="empty-state">Nenhum evento disponivel no momento.</div></div></div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Curso de Noivos</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background: transparent;
+    color: #16334f;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+.events-root {
+    width: 100%;
+    padding: 8px;
+}
+
+.event-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.event-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.35;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.event-button:hover {
+    transform: translateY(-1px);
+}
+
+.month-section {
+    padding: 10px;
+}
+
+.month-section h2 {
+    margin: 0 0 18px;
+    color: #123553;
+    font-size: 18px;
+    text-align: center;
+}
+
+.empty-state {
+    padding: 32px;
+    color: #667b8c;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .event-list {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .event-button {
+        width: 100%;
+    }
+}
+
+        .event-button {
+            background: #ffffff;
+            color: #003448;
+            border: 0;
+            border-radius: 25px;
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.15);
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        .event-button:hover {
+            background: #a2d2ff;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="events-root">
+<div class="empty-state">Nenhum evento disponível no momento.</div>
+    </main>
+</body>
+</html>

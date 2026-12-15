@@ -1,1 +1,671 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerador de eventos</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#123047;font-family:Arial,sans-serif}.shell{max-width:1180px;margin:auto;padding:24px}.panel{background:#fff;border:1px solid #e5eaf0;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0d2c4214}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:6px}.field input,.field select{padding:10px;border:1px solid #ccd6e0;border-radius:10px}.preview{padding:24px;text-align:center;background:#f8fafc;border-radius:16px}.event-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.event-button{display:inline-flex;justify-content:center;background:linear-gradient(145deg,#fff,#f8f9fa);color:#003448;font-weight:700;padding:12px 20px;text-decoration:none;border-radius:25px;box-shadow:0 4px 8px #0002}.month-section h2{text-align:center}.code{width:100%;min-height:150px;padding:12px}.action{padding:12px 18px;border:0;border-radius:10px;background:#004d67;color:#fff;font-weight:700;margin-top:10px}@media(max-width:700px){.grid{grid-template-columns:1fr}.shell{padding:12px}}</style></head><body><main class="shell"><section class="panel"><h1>Gerador de eventos Sympla</h1><p>Selecione os eventos, personalize o botao e copie o codigo.</p></section><section class="panel grid"><div class="field"><label>Tipo de evento</label><select id="cat"><option value="penha">Igreja da Penha</option><option value="outras">Fora da Basilica</option><option value="geral">Pais e Padrinhos - Geral</option><option value="noivos">Curso de Noivos</option></select></div><div class="field"><label>Modelo</label><select id="model"><option value="classic">Classico atual</option><option value="solid">Solido moderno</option><option value="outline">Contorno</option><option value="glass">Vidro</option></select></div><div class="field"><label>Cor do botao</label><input id="bg" type="color" value="#ffffff"></div><div class="field"><label>Cor do texto</label><input id="color" type="color" value="#003448"></div><div class="field"><label>Cor no hover</label><input id="hover" type="color" value="#a2d2ff"></div><div class="field"><label>Arredondamento</label><input id="radius" type="range" min="0" max="50" value="25"></div><div class="field"><label>Tamanho da fonte</label><input id="font" type="range" min="11" max="24" value="14"></div><div class="field"><label>Espacamento interno</label><input id="pad" type="range" min="6" max="28" value="12"></div><div class="field"><label>Sombra</label><select id="shadow"><option value="soft">Suave</option><option value="strong">Forte</option><option value="none">Sem sombra</option></select></div><div class="field"><label>Largura</label><select id="width"><option value="auto">Automatica</option><option value="100%">100%</option></select></div></section><section class="panel"><h2>Previa</h2><div id="preview" class="preview"></div></section><section class="panel"><h2>Codigo para incorporar</h2><textarea id="code" class="code" readonly></textarea><br><button id="copy" class="action">Copiar codigo</button><p>Compatibilidade mantida: penha.html, outras.html e noivos.html. Nova pagina: geral.html.</p></section></main><script>const F={"penha": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-na-basilica/3599636\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">20/12/2026 (DOMINGO)</a><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-na-basilica/3599639\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">27/12/2026 (DOMINGO)</a></div></section>", "outras": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-17-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649914\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">17/12/2026 (QUINTA-FEIRA)</a><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649920\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">20/12/2026 (DOMINGO)</a><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649908\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">21/12/2026 (SEGUNDA-FEIRA)</a><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649921\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">27/12/2026 (DOMINGO)</a><a href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649909\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"event-button\">28/12/2026 (SEGUNDA-FEIRA)</a></div></section>", "geral": "<div class=\"empty-state\">Nenhum evento disponivel no momento.</div>", "noivos": "<div class=\"empty-state\">Nenhum evento disponivel no momento.</div>"};const ids=['cat','model','bg','color','hover','radius','font','pad','shadow','width'];const E=Object.fromEntries(ids.map(x=>[x,document.getElementById(x)]));function render(){let b=E.bg.value,border='none';if(E.model.value==='outline'){b='transparent';border='2px solid '+E.bg.value}if(E.model.value==='glass')b=E.bg.value+'cc';let sh=E.shadow.value==='none'?'none':E.shadow.value==='strong'?'0 8px 20px #0005':'0 4px 8px #0002';let id='sympla-'+E.cat.value;let css='<style>#'+id+' .event-button{background:'+b+';color:'+E.color.value+';border:'+border+';border-radius:'+E.radius.value+'px;font-size:'+E.font.value+'px;padding:'+E.pad.value+'px '+(Number(E.pad.value)+8)+'px;box-shadow:'+sh+';width:'+E.width.value+'}#'+id+' .event-button:hover{background:'+E.hover.value+';transform:translateY(-2px)}</style>';let out='<div id="'+id+'">'+css+F[E.cat.value]+'</div>';preview.innerHTML=out;code.value=out}ids.forEach(x=>E[x].addEventListener('input',render));copy.onclick=async()=>{await navigator.clipboard.writeText(code.value);copy.textContent='Copiado!';setTimeout(()=>copy.textContent='Copiar codigo',1200)};render();</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Gerador de eventos Sympla</title>
+
+    <style>
+:root {
+    --navy: #123553;
+    --navy-dark: #0d2b45;
+    --pink: #e6a0c1;
+    --pink-dark: #af3e76;
+    --soft: #f3f7fb;
+    --line: #dce4eb;
+    --text: #16334f;
+    --muted: #667b8c;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    background: var(--soft);
+    color: var(--text);
+    font-family: "Montserrat", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.shell {
+    width: min(calc(100% - 28px), 1180px);
+    margin: auto;
+    padding: 24px 0;
+}
+
+.panel {
+    margin: 18px 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 14px 36px rgba(18, 53, 83, 0.08);
+}
+
+.panel h1,
+.panel h2,
+.panel p {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccd6e0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--text);
+}
+
+.range-value {
+    color: var(--pink-dark);
+    font-weight: 700;
+}
+
+.preview {
+    min-height: 360px;
+    padding: 8px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.preview iframe {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    border: 0;
+}
+
+.code {
+    width: 100%;
+    min-height: 140px;
+    padding: 12px;
+    border: 1px solid #ccd6e0;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.action {
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.action:hover {
+    background: var(--pink-dark);
+}
+
+.action-secondary {
+    border-color: var(--navy);
+    background: var(--white);
+    color: var(--navy);
+}
+
+.action-secondary:hover {
+    background: var(--soft);
+    color: var(--navy);
+}
+
+.hint {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.legacy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legacy-links a {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.legacy-links a:hover {
+    border-color: var(--pink-dark);
+    color: var(--pink-dark);
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shell {
+        width: min(calc(100% - 20px), 1180px);
+        padding: 10px 0;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <section class="panel">
+            <h1>Gerador de eventos Sympla</h1>
+
+            <p>
+                Escolha a categoria e o modelo do botão.
+                O código gerado usa um endereço permanente,
+                portanto a incorporação precisa ser feita
+                apenas uma vez.
+            </p>
+        </section>
+
+        <section class="panel grid">
+            <div class="field">
+                <label for="event-type">
+                    Tipo de evento
+                </label>
+
+                <select id="event-type">
+<option value="penha">Igreja da Penha</option><option value="outras">Fora da Basílica</option><option value="geral">Pais e Padrinhos - Geral</option><option value="noivos">Curso de Noivos</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="button-model">
+                    Modelo
+                </label>
+
+                <select id="button-model">
+                    <option value="novo">
+                        Novo Site
+                    </option>
+
+                    <option value="antigo">
+                        Site Antigo
+                    </option>
+
+                    <option value="classico">
+                        Clássico atual
+                    </option>
+
+                    <option value="solido">
+                        Sólido moderno
+                    </option>
+
+                    <option value="contorno">
+                        Contorno
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="background">
+                    Cor do botão
+                </label>
+
+                <input
+                    id="background"
+                    type="color"
+                    value="#e6a0c1"
+                >
+            </div>
+
+            <div class="field">
+                <label for="text-color">
+                    Cor do texto
+                </label>
+
+                <input
+                    id="text-color"
+                    type="color"
+                    value="#0d2b45"
+                >
+            </div>
+
+            <div class="field">
+                <label for="hover-color">
+                    Cor ao passar o mouse
+                </label>
+
+                <input
+                    id="hover-color"
+                    type="color"
+                    value="#efb3cf"
+                >
+            </div>
+
+            <div class="field">
+                <label for="radius">
+                    Arredondamento:
+                    <span
+                        id="radius-value"
+                        class="range-value"
+                    >
+                        7 px
+                    </span>
+                </label>
+
+                <input
+                    id="radius"
+                    type="range"
+                    min="0"
+                    max="50"
+                    value="7"
+                >
+            </div>
+
+            <div class="field">
+                <label for="font-size">
+                    Tamanho da fonte:
+                    <span
+                        id="font-value"
+                        class="range-value"
+                    >
+                        14 px
+                    </span>
+                </label>
+
+                <input
+                    id="font-size"
+                    type="range"
+                    min="11"
+                    max="24"
+                    value="14"
+                >
+            </div>
+
+            <div class="field">
+                <label for="button-width">
+                    Largura
+                </label>
+
+                <select id="button-width">
+                    <option value="auto">
+                        Automática
+                    </option>
+
+                    <option value="full">
+                        100%
+                    </option>
+                </select>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Prévia</h2>
+
+            <div class="preview">
+                <iframe
+                    id="preview-frame"
+                    title="Prévia dos eventos"
+                ></iframe>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Código permanente para incorporar</h2>
+
+            <textarea
+                id="embed-code"
+                class="code"
+                readonly
+            ></textarea>
+
+            <div class="actions">
+                <button
+                    id="copy-button"
+                    class="action"
+                    type="button"
+                >
+                    Copiar código
+                </button>
+
+                <button
+                    id="reset-button"
+                    class="action action-secondary"
+                    type="button"
+                >
+                    Restaurar modelo
+                </button>
+            </div>
+
+            <p class="hint">
+                O código usa embed.html, que é recriado
+                pelo GitHub Actions. Quando os eventos
+                mudarem, o iframe será atualizado sem
+                precisar ser incorporado novamente.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Páginas individuais</h2>
+
+            <div class="legacy-links">
+                <a href="penha.html">
+                    Igreja da Penha
+                </a>
+
+                <a href="outras.html">
+                    Fora da Basílica
+                </a>
+
+                <a href="geral.html">
+                    Pais e Padrinhos - Geral
+                </a>
+
+                <a href="noivos.html">
+                    Curso de Noivos
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const elements = {
+            eventType: document.getElementById(
+                "event-type"
+            ),
+
+            buttonModel: document.getElementById(
+                "button-model"
+            ),
+
+            background: document.getElementById(
+                "background"
+            ),
+
+            textColor: document.getElementById(
+                "text-color"
+            ),
+
+            hoverColor: document.getElementById(
+                "hover-color"
+            ),
+
+            radius: document.getElementById(
+                "radius"
+            ),
+
+            fontSize: document.getElementById(
+                "font-size"
+            ),
+
+            width: document.getElementById(
+                "button-width"
+            ),
+
+            radiusValue: document.getElementById(
+                "radius-value"
+            ),
+
+            fontValue: document.getElementById(
+                "font-value"
+            ),
+
+            preview: document.getElementById(
+                "preview-frame"
+            ),
+
+            code: document.getElementById(
+                "embed-code"
+            ),
+
+            copyButton: document.getElementById(
+                "copy-button"
+            ),
+
+            resetButton: document.getElementById(
+                "reset-button"
+            )
+        };
+
+        const modelDefaults = {
+            novo: {
+                background: "#e6a0c1",
+                color: "#0d2b45",
+                hover: "#efb3cf",
+                radius: "7"
+            },
+
+            antigo: {
+                background: "#ffffff",
+                color: "#003448",
+                hover: "#f2f2f2",
+                radius: "5"
+            },
+
+            classico: {
+                background: "#ffffff",
+                color: "#003448",
+                hover: "#a2d2ff",
+                radius: "25"
+            },
+
+            solido: {
+                background: "#123553",
+                color: "#ffffff",
+                hover: "#af3e76",
+                radius: "7"
+            },
+
+            contorno: {
+                background: "#ffffff",
+                color: "#123553",
+                hover: "#f3f7fb",
+                radius: "7"
+            }
+        };
+
+        function buildEmbedUrl() {
+            const url = new URL(
+                "embed.html",
+                window.location.href
+            );
+
+            url.searchParams.set(
+                "type",
+                elements.eventType.value
+            );
+
+            url.searchParams.set(
+                "model",
+                elements.buttonModel.value
+            );
+
+            url.searchParams.set(
+                "bg",
+                elements.background.value
+            );
+
+            url.searchParams.set(
+                "color",
+                elements.textColor.value
+            );
+
+            url.searchParams.set(
+                "hover",
+                elements.hoverColor.value
+            );
+
+            url.searchParams.set(
+                "radius",
+                elements.radius.value
+            );
+
+            url.searchParams.set(
+                "font",
+                elements.fontSize.value
+            );
+
+            url.searchParams.set(
+                "width",
+                elements.width.value
+            );
+
+            return url;
+        }
+
+        function updateRangeLabels() {
+            elements.radiusValue.textContent =
+                `${elements.radius.value} px`;
+
+            elements.fontValue.textContent =
+                `${elements.fontSize.value} px`;
+        }
+
+        function render() {
+            updateRangeLabels();
+
+            const url = buildEmbedUrl();
+
+            elements.preview.src = url.href;
+
+            elements.code.value =
+                '<iframe src="' +
+                url.href +
+                '" width="100%" height="500" ' +
+                'style="border:0" loading="lazy" ' +
+                'title="Eventos Sympla"></iframe>';
+        }
+
+        function applyPreset() {
+            const preset = modelDefaults[
+                elements.buttonModel.value
+            ];
+
+            elements.background.value =
+                preset.background;
+
+            elements.textColor.value =
+                preset.color;
+
+            elements.hoverColor.value =
+                preset.hover;
+
+            elements.radius.value =
+                preset.radius;
+
+            render();
+        }
+
+        const configurableElements = [
+            elements.eventType,
+            elements.background,
+            elements.textColor,
+            elements.hoverColor,
+            elements.radius,
+            elements.fontSize,
+            elements.width
+        ];
+
+        configurableElements.forEach(
+            element => {
+                element.addEventListener(
+                    "input",
+                    render
+                );
+
+                element.addEventListener(
+                    "change",
+                    render
+                );
+            }
+        );
+
+        elements.buttonModel.addEventListener(
+            "change",
+            applyPreset
+        );
+
+        elements.resetButton.addEventListener(
+            "click",
+            applyPreset
+        );
+
+        elements.copyButton.addEventListener(
+            "click",
+            async () => {
+                try {
+                    await navigator.clipboard.writeText(
+                        elements.code.value
+                    );
+
+                    elements.copyButton.textContent =
+                        "Copiado!";
+
+                    window.setTimeout(
+                        () => {
+                            elements.copyButton.textContent =
+                                "Copiar código";
+                        },
+                        1200
+                    );
+                } catch (error) {
+                    elements.code.focus();
+                    elements.code.select();
+
+                    elements.copyButton.textContent =
+                        "Selecione e copie o código";
+                }
+            }
+        );
+
+        render();
+    </script>
+</body>
+</html>

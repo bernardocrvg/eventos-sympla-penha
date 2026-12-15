@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Eventos Sympla</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background: transparent;
+    color: #16334f;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+.events-root {
+    width: 100%;
+    padding: 8px;
+}
+
+.event-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.event-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.35;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.event-button:hover {
+    transform: translateY(-1px);
+}
+
+.month-section {
+    padding: 10px;
+}
+
+.month-section h2 {
+    margin: 0 0 18px;
+    color: #123553;
+    font-size: 18px;
+    text-align: center;
+}
+
+.empty-state {
+    padding: 32px;
+    color: #667b8c;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .event-list {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .event-button {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <main
+        id="events-root"
+        class="events-root"
+        aria-live="polite"
+    ></main>
+
+    <script>
+        const fragments = {"penha": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-na-basilica/3599636\" target=\"_blank\" rel=\"noopener noreferrer\">20/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-na-basilica/3599639\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a></div></section>", "outras": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-17-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649914\" target=\"_blank\" rel=\"noopener noreferrer\">17/12/2026 (QUINTA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649920\" target=\"_blank\" rel=\"noopener noreferrer\">20/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649908\" target=\"_blank\" rel=\"noopener noreferrer\">21/12/2026 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649921\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649909\" target=\"_blank\" rel=\"noopener noreferrer\">28/12/2026 (SEGUNDA-FEIRA)</a></div></section>", "geral": "<div class=\"empty-state\">Nenhum evento disponível no momento.</div>", "noivos": "<div class=\"empty-state\">Nenhum evento disponível no momento.</div>"};
+
+        const query = new URLSearchParams(
+            window.location.search
+        );
+
+        const requestedType = query.get("type");
+
+        const type = Object.prototype.hasOwnProperty.call(
+            fragments,
+            requestedType
+        )
+            ? requestedType
+            : "penha";
+
+        const presets = {
+            novo: {
+                background: "#e6a0c1",
+                color: "#0d2b45",
+                hover: "#efb3cf",
+                radius: 7,
+                border: "1px solid transparent",
+                shadow: "none",
+                padding: "11px 22px"
+            },
+
+            antigo: {
+                background: "#ffffff",
+                color: "#003448",
+                hover: "#f2f2f2",
+                radius: 5,
+                border: "0 solid transparent",
+                shadow: "0 1px 4px #0009",
+                padding: "12px 20px"
+            },
+
+            classico: {
+                background: "#ffffff",
+                color: "#003448",
+                hover: "#a2d2ff",
+                radius: 25,
+                border: "0",
+                shadow: "0 4px 8px rgba(0, 0, 0, 0.15)",
+                padding: "12px 20px"
+            },
+
+            solido: {
+                background: "#123553",
+                color: "#ffffff",
+                hover: "#af3e76",
+                radius: 7,
+                border: "0",
+                shadow: "none",
+                padding: "11px 22px"
+            },
+
+            contorno: {
+                background: "transparent",
+                color: "#123553",
+                hover: "#f3f7fb",
+                radius: 7,
+                border: "1px solid #123553",
+                shadow: "none",
+                padding: "11px 22px"
+            }
+        };
+
+        const requestedModel = query.get("model");
+        const preset = presets[requestedModel] || presets.novo;
+
+        function safeColor(name, fallback) {
+            const value = query.get(name) || "";
+
+            return /^#[0-9a-f]{6}$/i.test(value)
+                ? value
+                : fallback;
+        }
+
+        function safeNumber(
+            name,
+            fallback,
+            minimum,
+            maximum
+        ) {
+            const value = Number(query.get(name));
+
+            if (!Number.isFinite(value)) {
+                return fallback;
+            }
+
+            return Math.min(
+                maximum,
+                Math.max(minimum, value)
+            );
+        }
+
+        const background = safeColor(
+            "bg",
+            preset.background
+        );
+
+        const textColor = safeColor(
+            "color",
+            preset.color
+        );
+
+        const hoverColor = safeColor(
+            "hover",
+            preset.hover
+        );
+
+        const radius = safeNumber(
+            "radius",
+            preset.radius,
+            0,
+            50
+        );
+
+        const fontSize = safeNumber(
+            "font",
+            14,
+            11,
+            24
+        );
+
+        const width = query.get("width") === "full"
+            ? "100%"
+            : "auto";
+
+        const customStyle = document.createElement(
+            "style"
+        );
+
+        customStyle.textContent = `
+            .event-button {
+                background: ${background};
+                color: ${textColor};
+                border: ${preset.border};
+                border-radius: ${radius}px;
+                box-shadow: ${preset.shadow};
+                padding: ${preset.padding};
+                font-size: ${fontSize}px;
+                width: ${width};
+            }
+
+            .event-button:hover {
+                background: ${hoverColor};
+            }
+        `;
+
+        document.head.appendChild(customStyle);
+
+        document.getElementById(
+            "events-root"
+        ).innerHTML = fragments[type];
+    </script>
+</body>
+</html>
