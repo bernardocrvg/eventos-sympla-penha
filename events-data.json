@@ -1,17 +1,6 @@
 {
   "penha_events": [
     {
-      "id": "s36ed14",
-      "title": "Curso Online de Pais e Padrinhos - 20/12/2026 - Para quem realizar o batizado na Basílica",
-      "date": "20/12/2026",
-      "time": "15:00",
-      "day_of_week": "Dom",
-      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-na-basilica/3599636",
-      "event_type": "penha",
-      "full_date_time": "2026-12-20T15:00:00-03:00",
-      "created_at": "2026-12-20T20:50:48.767070+00:00"
-    },
-    {
       "id": "s36ed17",
       "title": "Curso Online de Pais e Padrinhos - 27/12/2026 - Para quem realizar o batizado na Basílica",
       "date": "27/12/2026",
@@ -20,23 +9,12 @@
       "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-na-basilica/3599639",
       "event_type": "penha",
       "full_date_time": "2026-12-27T15:00:00-03:00",
-      "created_at": "2026-12-20T20:50:49.192322+00:00"
+      "created_at": "2026-12-21T02:54:29.512041+00:00"
     }
   ],
-  "penha_events_count": 2,
-  "html_penha": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-na-basilica/3599636\" target=\"_blank\" rel=\"noopener noreferrer\">20/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-na-basilica/3599639\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a></div></section>",
+  "penha_events_count": 1,
+  "html_penha": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-na-basilica/3599639\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a></div></section>",
   "outras_events": [
-    {
-      "id": "s37b180",
-      "title": "Curso Online de Pais e Padrinhos -20/12/2026 - Para quem realizar o batizado fora da Basílica",
-      "date": "20/12/2026",
-      "time": "14:00",
-      "day_of_week": "Dom",
-      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649920",
-      "event_type": "outras",
-      "full_date_time": "2026-12-20T14:00:00-03:00",
-      "created_at": "2026-12-20T20:50:48.767049+00:00"
-    },
     {
       "id": "s37b174",
       "title": "Curso Online de Pais e Padrinhos -21/12/2026 - Para quem realizar o batizado fora da Basílica",
@@ -46,7 +24,7 @@
       "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649908",
       "event_type": "outras",
       "full_date_time": "2026-12-21T11:00:00-03:00",
-      "created_at": "2026-12-20T20:50:48.767082+00:00"
+      "created_at": "2026-12-21T02:54:29.064523+00:00"
     },
     {
       "id": "s37b181",
@@ -57,7 +35,7 @@
       "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649921",
       "event_type": "outras",
       "full_date_time": "2026-12-27T14:00:00-03:00",
-      "created_at": "2026-12-20T20:50:48.767093+00:00"
+      "created_at": "2026-12-21T02:54:29.064540+00:00"
     },
     {
       "id": "s37b175",
@@ -68,18 +46,18 @@
       "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649909",
       "event_type": "outras",
       "full_date_time": "2026-12-28T11:00:00-03:00",
-      "created_at": "2026-12-20T20:50:49.192342+00:00"
+      "created_at": "2026-12-21T02:54:29.512055+00:00"
     }
   ],
-  "outras_events_count": 4,
-  "html_outras": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-20-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649920\" target=\"_blank\" rel=\"noopener noreferrer\">20/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649908\" target=\"_blank\" rel=\"noopener noreferrer\">21/12/2026 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649921\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649909\" target=\"_blank\" rel=\"noopener noreferrer\">28/12/2026 (SEGUNDA-FEIRA)</a></div></section>",
+  "outras_events_count": 3,
+  "html_outras": "<section class=\"month-section\"><h2>DEZEMBRO/2026</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649908\" target=\"_blank\" rel=\"noopener noreferrer\">21/12/2026 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-27-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649921\" target=\"_blank\" rel=\"noopener noreferrer\">27/12/2026 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-12-2026-para-quem-realizar-o-batizado-fora-da-basilica/3649909\" target=\"_blank\" rel=\"noopener noreferrer\">28/12/2026 (SEGUNDA-FEIRA)</a></div></section>",
   "geral_events": [],
   "geral_events_count": 0,
   "html_geral": "<div class=\"empty-state\">Nenhum evento disponível no momento.</div>",
   "noivos_events": [],
   "noivos_events_count": 0,
   "html_noivos": "<div class=\"empty-state\">Nenhum evento disponível no momento.</div>",
-  "total_events": 6,
-  "last_update": "2026-12-20T20:50:49.649362+00:00",
-  "generated_at": "20/12/2026 às 20:50 UTC"
+  "total_events": 4,
+  "last_update": "2026-12-21T02:54:29.950695+00:00",
+  "generated_at": "21/12/2026 às 02:54 UTC"
 }
