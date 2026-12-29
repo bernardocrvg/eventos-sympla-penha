@@ -15,11 +15,132 @@
       "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-04-01-2027/3688405",
       "event_type": "geral",
       "full_date_time": "2027-01-04T11:00:00-03:00",
-      "created_at": "2026-12-29T01:20:20.364584+00:00"
+      "created_at": "2026-12-29T14:06:40.859365+00:00"
+    },
+    {
+      "id": "s3853f7",
+      "title": "Curso Online de Pais e Padrinhos -07/01/2027",
+      "date": "07/01/2027",
+      "time": "11:00",
+      "day_of_week": "Qui",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-07-01-2027/3691511",
+      "event_type": "geral",
+      "full_date_time": "2027-01-07T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859385+00:00"
+    },
+    {
+      "id": "s38541c",
+      "title": "Curso Online de Pais e Padrinhos -10/01/2027",
+      "date": "10/01/2027",
+      "time": "14:00",
+      "day_of_week": "Dom",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-10-01-2027/3691548",
+      "event_type": "geral",
+      "full_date_time": "2027-01-10T14:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859394+00:00"
+    },
+    {
+      "id": "s3853f8",
+      "title": "Curso Online de Pais e Padrinhos -11/01/2027",
+      "date": "11/01/2027",
+      "time": "11:00",
+      "day_of_week": "Seg",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-11-01-2027/3691512",
+      "event_type": "geral",
+      "full_date_time": "2027-01-11T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859402+00:00"
+    },
+    {
+      "id": "s3853f9",
+      "title": "Curso Online de Pais e Padrinhos -14/01/2027",
+      "date": "14/01/2027",
+      "time": "11:00",
+      "day_of_week": "Qui",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-14-01-2027/3691513",
+      "event_type": "geral",
+      "full_date_time": "2027-01-14T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859409+00:00"
+    },
+    {
+      "id": "s38541e",
+      "title": "Curso Online de Pais e Padrinhos -17/01/2027",
+      "date": "17/01/2027",
+      "time": "14:00",
+      "day_of_week": "Dom",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-17-01-2027/3691550",
+      "event_type": "geral",
+      "full_date_time": "2027-01-17T14:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859417+00:00"
+    },
+    {
+      "id": "s3853fa",
+      "title": "Curso Online de Pais e Padrinhos -18/01/2027",
+      "date": "18/01/2027",
+      "time": "11:00",
+      "day_of_week": "Seg",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-18-01-2027/3691514",
+      "event_type": "geral",
+      "full_date_time": "2027-01-18T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859424+00:00"
+    },
+    {
+      "id": "s3853fb",
+      "title": "Curso Online de Pais e Padrinhos -21/01/2027",
+      "date": "21/01/2027",
+      "time": "11:00",
+      "day_of_week": "Qui",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-01-2027/3691515",
+      "event_type": "geral",
+      "full_date_time": "2027-01-21T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859432+00:00"
+    },
+    {
+      "id": "s385420",
+      "title": "Curso Online de Pais e Padrinhos -24/01/2027",
+      "date": "24/01/2027",
+      "time": "14:00",
+      "day_of_week": "Dom",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-24-01-2027/3691552",
+      "event_type": "geral",
+      "full_date_time": "2027-01-24T14:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859441+00:00"
+    },
+    {
+      "id": "s3853fc",
+      "title": "Curso Online de Pais e Padrinhos -25/01/2027",
+      "date": "25/01/2027",
+      "time": "11:00",
+      "day_of_week": "Seg",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-25-01-2027/3691516",
+      "event_type": "geral",
+      "full_date_time": "2027-01-25T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859448+00:00"
+    },
+    {
+      "id": "s3853fd",
+      "title": "Curso Online de Pais e Padrinhos -28/01/2027",
+      "date": "28/01/2027",
+      "time": "11:00",
+      "day_of_week": "Qui",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-01-2027/3691517",
+      "event_type": "geral",
+      "full_date_time": "2027-01-28T11:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859455+00:00"
+    },
+    {
+      "id": "s385422",
+      "title": "Curso Online de Pais e Padrinhos -31/01/2027",
+      "date": "31/01/2027",
+      "time": "14:00",
+      "day_of_week": "Dom",
+      "sympla_url": "https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-31-01-2027/3691554",
+      "event_type": "geral",
+      "full_date_time": "2027-01-31T14:00:00-03:00",
+      "created_at": "2026-12-29T14:06:40.859462+00:00"
     }
   ],
-  "geral_events_count": 1,
-  "html_geral": "<section class=\"month-section\"><h2>JANEIRO/2027</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-04-01-2027/3688405\" target=\"_blank\" rel=\"noopener noreferrer\">04/01/2027 (SEGUNDA-FEIRA)</a></div></section>",
+  "geral_events_count": 12,
+  "html_geral": "<section class=\"month-section\"><h2>JANEIRO/2027</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-04-01-2027/3688405\" target=\"_blank\" rel=\"noopener noreferrer\">04/01/2027 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-07-01-2027/3691511\" target=\"_blank\" rel=\"noopener noreferrer\">07/01/2027 (QUINTA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-10-01-2027/3691548\" target=\"_blank\" rel=\"noopener noreferrer\">10/01/2027 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-11-01-2027/3691512\" target=\"_blank\" rel=\"noopener noreferrer\">11/01/2027 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-14-01-2027/3691513\" target=\"_blank\" rel=\"noopener noreferrer\">14/01/2027 (QUINTA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-17-01-2027/3691550\" target=\"_blank\" rel=\"noopener noreferrer\">17/01/2027 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-18-01-2027/3691514\" target=\"_blank\" rel=\"noopener noreferrer\">18/01/2027 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-21-01-2027/3691515\" target=\"_blank\" rel=\"noopener noreferrer\">21/01/2027 (QUINTA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-24-01-2027/3691552\" target=\"_blank\" rel=\"noopener noreferrer\">24/01/2027 (DOMINGO)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-25-01-2027/3691516\" target=\"_blank\" rel=\"noopener noreferrer\">25/01/2027 (SEGUNDA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-28-01-2027/3691517\" target=\"_blank\" rel=\"noopener noreferrer\">28/01/2027 (QUINTA-FEIRA)</a><a class=\"event-button\" href=\"https://www.sympla.com.br/evento-online/curso-online-de-pais-e-padrinhos-31-01-2027/3691554\" target=\"_blank\" rel=\"noopener noreferrer\">31/01/2027 (DOMINGO)</a></div></section>",
   "noivos_events": [
     {
       "id": "s384af2",
@@ -30,12 +151,12 @@
       "sympla_url": "https://www.sympla.com.br/evento/curso-de-noivos-epvm-encontros-06-e-07-03-2027/3689202",
       "event_type": "noivos",
       "full_date_time": "2027-03-06T08:00:00-03:00",
-      "created_at": "2026-12-29T01:20:20.364600+00:00"
+      "created_at": "2026-12-29T14:06:40.859469+00:00"
     }
   ],
   "noivos_events_count": 1,
   "html_noivos": "<section class=\"month-section\"><h2>MARÇO/2027</h2><div class=\"event-list\"><a class=\"event-button\" href=\"https://www.sympla.com.br/evento/curso-de-noivos-epvm-encontros-06-e-07-03-2027/3689202\" target=\"_blank\" rel=\"noopener noreferrer\">06/03/2027 (SÁBADO)</a></div></section>",
-  "total_events": 2,
-  "last_update": "2026-12-29T01:20:20.733207+00:00",
-  "generated_at": "29/12/2026 às 01:20 UTC"
+  "total_events": 13,
+  "last_update": "2026-12-29T14:06:41.234893+00:00",
+  "generated_at": "29/12/2026 às 14:06 UTC"
 }
